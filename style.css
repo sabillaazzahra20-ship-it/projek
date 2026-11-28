@@ -30,6 +30,8 @@ html[data-theme='dark'] .inner-cta{background:#292c29}
 .schedule-footer{align-items:flex-end;flex-wrap:wrap;line-height:1.45}
 .schedule-footer>span{min-width:0;overflow-wrap:anywhere}
 .schedule-footer a{flex:0 0 auto;white-space:nowrap}
+html[data-theme='dark'] .program-card p{color:#f2ede6;opacity:.9}
+html[data-theme='dark'] .program-green p,html[data-theme='dark'] .program-orange p,html[data-theme='dark'] .program-blue p{color:#f2ede6;opacity:.9}
 html[data-theme='dark'] .button-dark{background:#684432;color:#f3e8dc;box-shadow:0 5px 14px rgba(0,0,0,.18)}
 html[data-theme='dark'] .button-dark:hover{background:#7a523c;color:#fff4e8}
 html[data-theme='dark'] .ticker{background:#29221d;color:#eadfd5}
