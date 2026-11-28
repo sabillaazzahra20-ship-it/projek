@@ -14,6 +14,21 @@ html[data-theme='dark'] .form-grup input,html[data-theme='dark'] .form-grup sele
 html[data-theme='dark'] .form-grup input::placeholder,html[data-theme='dark'] .form-grup textarea::placeholder{color:#b9a99c}
 html[data-theme='dark'] .form-grup input:focus,html[data-theme='dark'] .form-grup select:focus,html[data-theme='dark'] .form-grup textarea:focus{outline:2px solid #a8795d;outline-offset:2px;background:#43332a}
 html[data-theme='dark'] .form-grup select option{background:#3a2d26;color:#f1e8dc}
+html[data-theme='dark'] .schedule-green{background:#354236;color:#eee8df}
+html[data-theme='dark'] .schedule-orange{background:#65402f;color:#f3e8dc}
+html[data-theme='dark'] .schedule-blue{background:#344852;color:#e6edf0}
+html[data-theme='dark'] .schedule-sage{background:#3b4438;color:#e9eee6}
+html[data-theme='dark'] .schedule-card p{color:inherit;opacity:.78}
+html[data-theme='dark'] .schedule-card a{border-color:currentColor}
+html[data-theme='dark'] .inner-cta{background:#292c29}
+
+/* Profile readability and responsive spacing */
+.schedule-card{min-width:0;overflow:hidden}
+.schedule-meta span,.schedule-meta b{overflow-wrap:anywhere}
+.schedule-card h2{overflow-wrap:break-word;text-wrap:balance}
+.schedule-footer{align-items:flex-end;flex-wrap:wrap;line-height:1.45}
+.schedule-footer>span{min-width:0;overflow-wrap:anywhere}
+.schedule-footer a{flex:0 0 auto;white-space:nowrap}
 html[data-theme='dark'] .button-dark{background:var(--ink);color:#171917}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 .74rem 'DM Sans';cursor:pointer}
 .theme-toggle:hover{background:var(--ink);color:var(--cream)}
