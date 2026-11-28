@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak & Daftar - Portal Ekstrakurikuler</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Memanggil Library Supabase -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+    <header>
+        <h1>Portal Ekstrakurikuler & Minat Bakat</h1>
+        <p>Temukan Kegiatan Terbaik untuk Mengembangkan Potensimu di Sekolah</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil & Jadwal</a>
+        <a href="galeri.html">Galeri & Prestasi</a>
+        <a href="kontak.html">Kontak & Daftar</a>
+    </nav>
+
+    <div class="container">
+        <h2>Kontak Humas / Ketua Ekskul</h2>
+        <ul>
+            <li><strong>Pramuka:</strong> Andi (0812-3456-7890) | IG: @pramuka_sekolah</li>
+            <li><strong>Paskibra:</strong> Bella (0813-9876-5432) | IG: @paskibra_sekolah</li>
+            <li><strong>Futsal:</strong> Reza (0857-1122-3344) | IG: @futsal_sekolah</li>
+            <li><strong>PMR:</strong> Siti (0821-5566-7788) | IG: @pmr_sekolah</li>
+        </ul>
+
+        <hr style="margin: 25px 0; border: 0; border-top: 1px solid #ddd;">
+
+        <h2>Formulir Minat Pendaftaran Ekskul</h2>
+        <form id="formDaftar">
+            <div class="form-grup">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap..." required>
+            </div>
+
+            <div class="form-grup">
+                <label for="kelas">Kelas:</label>
+                <input type="text" id="kelas" placeholder="Contoh: X-1" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="ekskul">Pilih Ekstrakurikuler:</label>
+                <select id="ekskul" required>
+                    <option value="">-- Pilih Ekskul --</option>
+                    <option value="Pramuka">Pramuka</option>
+                    <option value="Paskibra">Paskibra</option>
+                    <option value="Futsal">Futsal</option>
+                    <option value="PMR">PMR</option>
+                </select>
+            </div>
+
+            <div class="form-grup">
+                <label for="alasan">Alasan Bergabung:</label>
+                <textarea id="alasan" rows="3" placeholder="Tuliskan alasanmu..." required></textarea>
+            </div>
+
+            <button type="submit" id="btnSubmit" class="btn-kirim">Kirim Pendaftaran</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Kelompok Informatika Kelas X. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script>
+        // GANTI DENGAN URL DAN ANON KEY DARI PROJECT SETTINGS SUPABASE KAMU
+        const SUPABASE_URL = 'https://supabase.co';
+        const SUPABASE_ANON_KEY = 'ISI-ANON-PUBLIC-KEY-KAMU';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        document.getElementById("formDaftar").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            
+            const btn = document.getElementById("btnSubmit");
+            btn.disabled = true;
+            btn.innerText = "Mengirim data...";
+
+            // Mengambil nilai dari input form
+            const nama = document.getElementById("nama").value;
+            const kelas = document.getElementById("kelas").value;
+            const ekskul = document.getElementById("ekskul").value;
+            const alasan = document.getElementById("alasan").value;
+
+            // Mengirim data ke tabel 'pendaftaran_ekskul' di Supabase
+            const { data, error } = await supabaseClient
+                .from('pendaftaran_ekskul')
+                .insert([{ nama: nama, kelas: kelas, ekskul: ekskul, alasan: alasan }]);
+
+            if (error) {
+                alert("Gagal mengirim pendaftaran: " + error.message);
+            } else {
+                alert("Berhasil! Data pendaftaran kamu sudah tersimpan di database.");
+                this.reset();
+            }
+
+            btn.disabled = false;
+            btn.innerText = "Kirim Pendaftaran";
+        });
+    </script>
+</body>
+</html>
