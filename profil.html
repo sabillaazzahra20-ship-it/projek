@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">RB</span><span>RUANG<br><b>BAKAT</b></span></a><nav class="main-nav"><a href="index.html">Beranda</a><a class="active" href="profil.html">Kegiatan</a><a href="galeri.html">Cerita & Prestasi</a><a href="kontak.html">Pendaftaran</a></nav><a class="header-cta" href="kontak.html">Gabung sekarang ↗</a></header>
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">RB</span><span>RUANG<br><b>BAKAT</b></span></a><nav class="main-nav"><a href="index.html">Beranda</a><a class="active" href="profil.html">Kegiatan</a><a href="galeri.html">Cerita & Prestasi</a><a href="kontak.html">Pendaftaran</a></nav><div class="header-tools"><button class="theme-toggle" type="button" aria-label="Ubah tema" aria-pressed="false"><span class="theme-icon">☾</span><span class="theme-label">Dark</span></button><a class="header-cta" href="kontak.html">Gabung sekarang ↗</a></div></header>
     <main class="inner-main">
         <section class="inner-hero"><p class="kicker">02 / PILIH JALANMU</p><h1>Temukan kegiatan<br><em>yang cocok untukmu.</em></h1><p>Setiap kegiatan dirancang untuk melatih kemampuan, membangun karakter, dan membuat pengalaman sekolah lebih bermakna.</p></section>
         <section class="schedule-grid">
@@ -18,5 +18,6 @@
         <section class="inner-cta"><span>MASIH RAGU?</span><h2>Mulai dari satu<br>langkah kecil.</h2><a class="button button-dark" href="kontak.html">Daftar minatmu ↗</a></section>
     </main>
     <footer class="site-footer"><div class="brand"><span class="brand-mark">RB</span><span>RUANG<br><b>BAKAT</b></span></div><p>Temukan ruangmu. Tumbuh bersama.</p><span>© 2026</span></footer>
+<script>(function(){const root=document.documentElement;const buttons=document.querySelectorAll('.theme-toggle');const saved=localStorage.getItem('ruangBakatTheme');if(saved==='dark')root.dataset.theme='dark';function update(){const dark=root.dataset.theme==='dark';buttons.forEach(b=>{b.setAttribute('aria-pressed',dark);b.querySelector('.theme-icon').textContent=dark?'☀':'☾';b.querySelector('.theme-label').textContent=dark?'Light':'Dark';});}buttons.forEach(b=>b.addEventListener('click',function(){const dark=root.dataset.theme!=='dark';if(dark)root.dataset.theme='dark';else delete root.dataset.theme;localStorage.setItem('ruangBakatTheme',dark?'dark':'light');update();}));update();})();</script>
 </body>
 </html>
