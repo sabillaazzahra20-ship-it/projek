@@ -1,153 +1,143 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --navy: #101828;
+    --ink: #172033;
+    --muted: #667085;
+    --blue: #3867ff;
+    --blue-dark: #244bd7;
+    --sky: #eef4ff;
+    --surface: #ffffff;
+    --line: #e4e9f2;
+    --success: #166534;
+    --shadow: 0 20px 55px rgba(16, 24, 40, 0.09);
 }
 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-    background-color: #f4f6f9;
-    color: #333;
-    line-height: 1.6;
+    background: #f7f9fc;
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    line-height: 1.65;
 }
 
 header {
-    background-color: #1e3a8a;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 85% 0%, rgba(92, 131, 255, .45), transparent 32%),
+                linear-gradient(135deg, #0f172a 0%, #1d347f 100%);
     color: white;
-    padding: 25px 20px;
+    padding: 84px 24px 76px;
     text-align: center;
 }
 
+header::after {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 50%;
+    right: 6%;
+    bottom: -190px;
+}
+
+header h1, h2 { font-family: 'Space Grotesk', sans-serif; }
+header h1 { position: relative; z-index: 1; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.05em; line-height: 1.05; }
+header p { position: relative; z-index: 1; max-width: 650px; margin: 18px auto 0; color: #d9e3ff; font-size: 1.05rem; }
+
 nav {
-    background-color: #2563eb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 16px;
+    background: rgba(255,255,255,.9);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px);
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 14px 20px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    background-color: #1d4ed8;
-}
+nav a { color: var(--muted); text-decoration: none; padding: 9px 15px; border-radius: 999px; font-size: .92rem; font-weight: 700; transition: .2s ease; }
+nav a:hover, nav a:focus { color: var(--blue); background: var(--sky); }
 
 .container {
-    max-width: 900px;
-    margin: 20px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: center;
+    gap: 38px;
+    width: min(100% - 32px, 980px);
+    margin: 34px auto;
+    background: var(--surface);
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
 }
 
-h2 {
-    color: #1e3a8a;
-    margin-bottom: 15px;
-}
+h2 { color: var(--navy); font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.035em; margin-bottom: 12px; }
+p { color: var(--muted); }
 
-/* Tombol Pintas di Beranda */
-.btn-pintas {
+.btn-pintas, .btn-kirim {
     display: inline-block;
-    background-color: #2563eb;
+    background: var(--blue);
     color: white;
-    padding: 10px 18px;
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 10px;
     text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    margin-top: 15px;
-    margin-right: 10px;
-}
-
-.btn-pintas:hover {
-    background-color: #1d4ed8;
-}
-
-/* Tabel Jadwal Latihan */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-table, th, td {
-    border: 1px solid #ddd;
-}
-
-th, td {
-    padding: 12px;
-    text-align: left;
-}
-
-th {
-    background-color: #1e3a8a;
-    color: white;
-}
-
-/* Formulir Kontak & Pendaftaran */
-.form-grup {
-    margin-bottom: 15px;
-}
-
-.form-grup label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #1e3a8a;
-}
-
-.form-grup input,
-.form-grup select,
-.form-grup textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-.btn-kirim {
-    background-color: #2563eb;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 5px;
-    font-size: 16px;
-    font-weight: bold;
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 8px 18px rgba(56, 103, 255, .2);
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
 
-.btn-kirim:hover {
-    background-color: #1d4ed8;
-}
+.btn-pintas { margin: 22px 8px 0 0; }
+.btn-pintas:hover, .btn-kirim:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 12px 22px rgba(56, 103, 255, .26); }
+.btn-kirim:disabled { opacity: .65; cursor: not-allowed; transform: none; }
 
-.btn-kirim:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
+.hero-copy { max-width: 610px; }
+.eyebrow { display: inline-block; margin-bottom: 15px; color: var(--blue); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hero-copy h2 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.05; }
+.hero-copy p { max-width: 590px; margin-top: 16px; font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.btn-secondary { color: var(--blue); background: var(--sky); box-shadow: none; }
+.btn-secondary:hover { color: white; }
+.hero-card { display: flex; flex-direction: column; gap: 10px; min-width: 210px; padding: 24px; border-radius: 18px; color: white; background: linear-gradient(145deg, #3867ff, #203db1); box-shadow: 0 18px 35px rgba(56,103,255,.25); }
+.hero-card-label { color: #cfdaff; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.hero-card strong { font-family: 'Space Grotesk', sans-serif; font-size: 3.4rem; line-height: 1; }
+.hero-card > span:not(.hero-card-label) { color: #dce5ff; font-size: .9rem; }
+.hero-dots { display: flex; gap: 5px; margin-top: 8px; }
+.hero-dots i { width: 7px; height: 7px; border-radius: 50%; background: #b9c8ff; }
+.hero-dots i:first-child { background: white; }
 
-.status-form {
-    min-height: 24px;
-    margin-bottom: 12px;
-    font-weight: bold;
-}
+/* Tabel jadwal */
+table { width: 100%; margin-top: 24px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; }
+th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--navy); color: white; font-size: .87rem; }
+td { color: var(--muted); background: white; }
+td strong { color: var(--ink); }
+tr:last-child td { border-bottom: 0; }
 
-.status-form.sukses {
-    color: #166534;
-    background: #dcfce7;
-    border: 1px solid #86efac;
-    border-radius: 6px;
-    padding: 10px 12px;
-}
+.form-grup { margin-bottom: 18px; }
+.form-grup label { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 700; }
+.form-grup input, .form-grup select, .form-grup textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcff; color: var(--ink); font: inherit; outline: none; transition: .2s ease; }
+.form-grup input:focus, .form-grup select:focus, .form-grup textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(56,103,255,.12); background: white; }
+.status-form { min-height: 24px; margin-bottom: 12px; font-weight: 700; }
+.status-form.sukses { color: var(--success); background: #dcfce7; border: 1px solid #86efac; border-radius: 10px; padding: 10px 12px; }
 
-footer {
-    text-align: center;
-    padding: 15px;
-    background-color: #1e3a8a;
-    color: white;
-    margin-top: 30px;
-    font-size: 14px;
+footer { margin-top: 52px; padding: 30px 20px; background: var(--navy); color: #aeb9d0; text-align: center; font-size: .9rem; }
+footer p { color: #aeb9d0; }
+
+@media (max-width: 700px) {
+    header { padding: 58px 20px 54px; }
+    nav { justify-content: flex-start; overflow-x: auto; white-space: nowrap; }
+    .container { display: block; width: min(100% - 20px, 980px); margin: 18px auto; padding: 23px 18px; border-radius: 18px; }
+    .hero-card { margin-top: 26px; }
+    table { display: block; overflow-x: auto; white-space: nowrap; }
+    th, td { padding: 12px; }
 }
