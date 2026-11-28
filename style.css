@@ -18,7 +18,8 @@ html[data-theme='dark'] .schedule-green{background:#354236;color:#eee8df}
 html[data-theme='dark'] .schedule-orange{background:#65402f;color:#f3e8dc}
 html[data-theme='dark'] .schedule-blue{background:#344852;color:#e6edf0}
 html[data-theme='dark'] .schedule-sage{background:#3b4438;color:#e9eee6}
-html[data-theme='dark'] .schedule-card p{color:inherit;opacity:.78}
+html[data-theme='dark'] .schedule-card p{color:#f2ede6;opacity:.9}
+html[data-theme='dark'] .schedule-green p,html[data-theme='dark'] .schedule-orange p,html[data-theme='dark'] .schedule-blue p,html[data-theme='dark'] .schedule-sage p{color:#f2ede6;opacity:.9}
 html[data-theme='dark'] .schedule-card a{border-color:currentColor}
 html[data-theme='dark'] .inner-cta{background:#292c29}
 
