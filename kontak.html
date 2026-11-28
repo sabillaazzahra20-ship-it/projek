@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontak & Daftar - Portal Ekstrakurikuler</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Memanggil Library Supabase -->
-    <script src="https://jsdelivr.net"></script>
+    <meta name="description" content="Kontak dan formulir pendaftaran ekstrakurikuler sekolah.">
 </head>
 <body>
     <header>
@@ -33,6 +32,7 @@
         <hr style="margin: 25px 0; border: 0; border-top: 1px solid #ddd;">
 
         <h2>Formulir Minat Pendaftaran Ekskul</h2>
+        <div id="statusForm" class="status-form" role="status" aria-live="polite"></div>
         <form id="formDaftar">
             <div class="form-grup">
                 <label for="nama">Nama Lengkap:</label>
@@ -69,36 +69,29 @@
     </footer>
 
     <script>
-        // GANTI DENGAN URL DAN ANON KEY DARI PROJECT SETTINGS SUPABASE KAMU
-        const SUPABASE_URL = 'https://supabase.co';
-        const SUPABASE_ANON_KEY = 'ISI-ANON-PUBLIC-KEY-KAMU';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        document.getElementById("formDaftar").addEventListener("submit", async function(event) {
+        // Versi statis: data disimpan di browser agar GitHub Pages tetap bisa dipakai
+        // tanpa membocorkan kredensial database. Backend dapat ditambahkan kemudian.
+        document.getElementById("formDaftar").addEventListener("submit", function (event) {
             event.preventDefault();
-            
+            const form = event.currentTarget;
             const btn = document.getElementById("btnSubmit");
+            const status = document.getElementById("statusForm");
+            const pendaftaran = {
+                nama: document.getElementById("nama").value.trim(),
+                kelas: document.getElementById("kelas").value.trim(),
+                ekskul: document.getElementById("ekskul").value,
+                alasan: document.getElementById("alasan").value.trim(),
+                dibuatPada: new Date().toISOString()
+            };
+
             btn.disabled = true;
-            btn.innerText = "Mengirim data...";
-
-            // Mengambil nilai dari input form
-            const nama = document.getElementById("nama").value;
-            const kelas = document.getElementById("kelas").value;
-            const ekskul = document.getElementById("ekskul").value;
-            const alasan = document.getElementById("alasan").value;
-
-            // Mengirim data ke tabel 'pendaftaran_ekskul' di Supabase
-            const { data, error } = await supabaseClient
-                .from('pendaftaran_ekskul')
-                .insert([{ nama: nama, kelas: kelas, ekskul: ekskul, alasan: alasan }]);
-
-            if (error) {
-                alert("Gagal mengirim pendaftaran: " + error.message);
-            } else {
-                alert("Berhasil! Data pendaftaran kamu sudah tersimpan di database.");
-                this.reset();
-            }
-
+            btn.innerText = "Menyimpan...";
+            const tersimpan = JSON.parse(localStorage.getItem("pendaftaranEkskul") || "[]");
+            tersimpan.push(pendaftaran);
+            localStorage.setItem("pendaftaranEkskul", JSON.stringify(tersimpan));
+            form.reset();
+            status.className = "status-form sukses";
+            status.textContent = "Pendaftaran berhasil disimpan di perangkat ini. Panitia akan menghubungi kamu untuk konfirmasi.";
             btn.disabled = false;
             btn.innerText = "Kirim Pendaftaran";
         });

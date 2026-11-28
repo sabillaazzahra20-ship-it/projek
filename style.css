@@ -124,6 +124,25 @@ th {
     background-color: #1d4ed8;
 }
 
+.btn-kirim:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.status-form {
+    min-height: 24px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.status-form.sukses {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
 footer {
     text-align: center;
     padding: 15px;
