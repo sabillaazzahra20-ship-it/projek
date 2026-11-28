@@ -10,6 +10,10 @@ html[data-theme='dark'] body{background:var(--cream);color:var(--ink)}
 html[data-theme='dark'] .site-header,html[data-theme='dark'] .site-footer{border-color:var(--line)}
 html[data-theme='dark'] .header-cta{border-color:var(--ink)}
 html[data-theme='dark'] .form-panel,html[data-theme='dark'] .gallery-feature{background:var(--paper)}
+html[data-theme='dark'] .form-grup input,html[data-theme='dark'] .form-grup select,html[data-theme='dark'] .form-grup textarea{background:#3a2d26;color:#f1e8dc;border-color:#5b473b;box-shadow:inset 0 1px 2px rgba(0,0,0,.16)}
+html[data-theme='dark'] .form-grup input::placeholder,html[data-theme='dark'] .form-grup textarea::placeholder{color:#b9a99c}
+html[data-theme='dark'] .form-grup input:focus,html[data-theme='dark'] .form-grup select:focus,html[data-theme='dark'] .form-grup textarea:focus{outline:2px solid #a8795d;outline-offset:2px;background:#43332a}
+html[data-theme='dark'] .form-grup select option{background:#3a2d26;color:#f1e8dc}
 html[data-theme='dark'] .button-dark{background:var(--ink);color:#171917}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 .74rem 'DM Sans';cursor:pointer}
 .theme-toggle:hover{background:var(--ink);color:var(--cream)}
