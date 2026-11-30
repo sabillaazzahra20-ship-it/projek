@@ -47,3 +47,7 @@ html[data-theme='dark'] .form-panel .btn-kirim:disabled{background:#50382c;color
 .home-page .program-card h3{display:none}
 .schedule-meta span:first-child{white-space:nowrap}
 .schedule-meta b{font-size:clamp(.82rem,1.5vw,1rem);letter-spacing:.08em}
+/* Activity names: no numeric prefix, clear standalone typography */
+.home-page .program-top span:last-child{font-size:clamp(1rem,1.8vw,1.22rem);font-weight:700;letter-spacing:.06em}
+.home-page .program-card h3{display:none}
+.schedule-meta b{display:block;font-size:clamp(1rem,1.8vw,1.25rem);font-weight:700;letter-spacing:.06em}
