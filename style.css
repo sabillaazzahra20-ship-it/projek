@@ -29,8 +29,7 @@ html[data-theme='dark'] .inner-cta{background:#292c29}
 .schedule-card h2{overflow-wrap:break-word;text-wrap:balance}
 .schedule-footer{align-items:flex-end;flex-wrap:wrap;line-height:1.45}
 .schedule-footer>span{min-width:0;overflow-wrap:anywhere}
-.schedule-footer a{flex:0 0 auto;white-space:nowrap}
-html[data-theme='dark'] .program-card p{color:#f2ede6;opacity:.9}
+.schedule-footer a{flex:0 0 auto;white-space:nowrap}.schedule-meta b{font-size:clamp(.82rem,1.5vw,1rem);letter-spacing:.08em}.schedule-card h2{font-size:clamp(2.6rem,4.5vw,4.3rem)}html[data-theme='dark'] .program-card p{color:#f2ede6;opacity:.9}
 html[data-theme='dark'] .program-green p,html[data-theme='dark'] .program-orange p,html[data-theme='dark'] .program-blue p{color:#f2ede6;opacity:.9}
 html[data-theme='dark'] .button-dark{background:#684432;color:#f3e8dc;box-shadow:0 5px 14px rgba(0,0,0,.18)}
 html[data-theme='dark'] .button-dark:hover{background:#7a523c;color:#fff4e8}
